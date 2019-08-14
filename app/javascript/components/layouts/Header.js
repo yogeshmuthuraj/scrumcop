@@ -8,14 +8,14 @@ class Header extends React.Component {
         <nav className='navbar navbar-inverse'>
           <div className='container-fluid'>
             <div className='navbar-header'>
-              <a className='navbar-brand' href='#'>WebSiteName</a>
+              <a className='navbar-brand' href='#'>Tested</a>
             </div>
             <ul className='nav navbar-nav'>
               <li className='active'><a href='#'>Home</a></li>
-              <li><a href='#'>Page 1</a></li>
+              <li><a href='#'>Teams</a></li>
               <li><a href='#'>Page 2</a></li>
             </ul>
-            <form className='navbar-form navbar-left' action='/action_page.php'>
+            <form className='navbar-form navbar-left pull-right' action='/action_page.php'>
               <div className='input-group'>
                 <input type='text' className='form-control' placeholder='Search' />
                 <div className='input-group-btn'>
@@ -27,17 +27,6 @@ class Header extends React.Component {
             </form>
           </div>
         </nav>
-        <div className="container">
-          <h2>Button Styles</h2>
-          <button type="button" className="btn">Basic</button>
-          <button type="button" className="btn btn-default">Default</button>
-          <button type="button" className="btn btn-primary">Primary</button>
-          <button type="button" className="btn btn-success">Success</button>
-          <button type="button" className="btn btn-info">Info</button>
-          <button type="button" className="btn btn-warning">Warning</button>
-          <button type="button" className="btn btn-danger">Danger</button>
-          <button type="button" className="btn btn-link">Link</button>
-        </div>
       </div>
     );
   }

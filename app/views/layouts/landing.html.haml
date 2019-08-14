@@ -9,4 +9,5 @@
     = javascript_include_tag 'application', 'data-turbolinks-track': 'reload'
     = javascript_pack_tag 'application'
   %body
-    = react_component('header/Header', { greeting: 'Hello from react-rails.' })
+    = react_component('layouts/Header')
+    = react_component('layouts/Footer')
