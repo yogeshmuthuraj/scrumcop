@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 class Footer extends React.Component {
   render() {
     return (
-      <div class="footer">
+      <div className="footer">
         <p>YK</p>
       </div>
     );

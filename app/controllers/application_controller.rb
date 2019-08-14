@@ -46,16 +46,23 @@ class ApplicationController < ActionController::Base
   # lookup for existing associate
   def associate_by_lookup
     existing_associate = Associate.find_by_id(session[:associate_id])
+
     if existing_associate
       associate_data = { associate_id: existing_associate.id }
       associate_data[:email] = existing_associate.email
       associate_data[:name] = existing_associate.name
+      associate_data[:manager] = existing_associate.extensionattribute6
 
       associate_data
     else
       service_data = associate_service.associate
 
-      Associate.create!(id: service_data[:associate_id], name: service_data[:name], email: service_data[:email])
+      Associate.create!(
+        id: service_data[:associate_id],
+        name: service_data[:name],
+        email: service_data[:email],
+        extensionattribute6: service_data[:extensionattribute6]
+      )
 
       service_data
     end

@@ -29,9 +29,12 @@ class HomeController < ApplicationController
     if associate_logged_in
       set_associate
 
-      render :template => 'layouts/landing', flash: { success: 'Signed in successfully' }
+      p 'debugy'
+      p session[:associate]
+
+      render :template => 'layouts/assdata', locals: { associate: session[:associate] }
     else
-      redirect_to root_path, flash: { danger: 'Authentication Failure, Check your credentials and try again' }
+      redirect_to root_path, flash: { danger: 'Authentication Failure. Check your credentials and try again' }
     end
   end
 end

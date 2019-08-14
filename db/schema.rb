@@ -15,6 +15,7 @@ ActiveRecord::Schema.define(version: 2019_08_14_122106) do
   create_table "associates", id: :string, force: :cascade do |t|
     t.string "name"
     t.string "email"
+    t.string "extensionattribute6"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

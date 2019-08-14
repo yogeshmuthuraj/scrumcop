@@ -14,7 +14,7 @@
         Login
       %br
       .form-group
-        %input#associate-id.form-control{ name: 'associate_id', type: 'text', placeholder: 'Enter Associate Id' }
+        %input#associate-id.form-control{ name: 'associate_id', type: 'text', autocomplete: 'associate-id', placeholder: 'Enter Associate Id' }
       .form-group
-        %input#pwd.form-control{ name: 'password', type: 'password', placeholder: 'Enter Password'}
-      %button.btn.btn-primary#associate-login{ type: 'submit' } Aye
+        %input#pwd.form-control{ name: 'password', type: 'password', autocomplete: 'password', placeholder: 'Enter Password'}
+      %button.btn.btn-primary#associate-login{ type: 'submit' } Login

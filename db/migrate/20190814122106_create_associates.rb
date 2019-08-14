@@ -4,6 +4,7 @@ class CreateAssociates < ActiveRecord::Migration[5.2]
       t.string :id, primary_key: true
       t.string :name
       t.string :email
+      t.string :extensionattribute6
 
       t.timestamps
     end

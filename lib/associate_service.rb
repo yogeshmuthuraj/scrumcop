@@ -31,6 +31,8 @@ class AssociateService
           associate_data[:name] = values.last
         when :mail
           associate_data[:email] = values.last
+        when :extensionattribute6
+          associate_data[:extensionattribute6] = values.last
         end
       end
     end
