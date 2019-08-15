@@ -24,6 +24,9 @@ gem 'uglifier', '>= 1.3.0' # Use Uglifier as compressor for JavaScript assets
 gem 'urlcrypt', '~> 0.1.1', require: 'URLcrypt'
 gem 'webpacker'
 
+gem 'ed25519'
+gem 'bcrypt_pbkdf'
+
 group :development do
   # Access an interactive console on exception pages or by calling 'console' anywhere in the code.
   gem 'web-console', '>= 3.3.0'
