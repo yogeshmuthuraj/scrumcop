@@ -2,7 +2,8 @@
 lock "~> 3.11.0"
 
 set :application, "scrumcop"
-set :repo_url, "git@github.cerner.com:ym046440/scrumcop.git"
+# set :repo_url, "git@github.cerner.com:ym046440/scrumcop.git"
+set :repository,  'https://github.cerner.com/ym046440/scrumcop.git'
 
 # Default branch is :master
 # ask :branch, `git rev-parse --abbrev-ref HEAD`.chomp
