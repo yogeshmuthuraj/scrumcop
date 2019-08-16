@@ -26,6 +26,6 @@ production:
   collation: utf8mb4_unicode_ci
   host: localhost
   port: 3306
-  username: scrumcop
+  username: acid
   database: scrumcop
-  password: potcScrumcop$
+  password: potcAcid$
