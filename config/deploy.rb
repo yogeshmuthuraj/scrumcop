@@ -1,9 +1,9 @@
 # Change these
-server '10.171.49.201', port: 4000, roles: [:web, :app, :db], primary: true
+server '10.171.49.201', roles: [:web, :app, :db], primary: true
 
-set :repo_url,        'git@github.cerner.com:ym046440/scrumcop.git'
+set :repo_url,        'git@github.com:yogeshmuthuraj/scrumcop.git'
 set :application,     'scrumcop'
-set :user,            'ym046440'
+set :user,            'root'
 set :puma_threads,    [4, 16]
 set :puma_workers,    0
 
