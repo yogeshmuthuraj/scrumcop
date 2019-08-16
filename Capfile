@@ -1,3 +1,4 @@
+install_plugin Capistrano::Puma
 # Load DSL and Setup Up Stages
 require 'capistrano/setup'
 require 'capistrano/deploy'
