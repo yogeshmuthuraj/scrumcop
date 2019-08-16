@@ -11,7 +11,7 @@ gem 'haml-rails', '~> 1.0.0'
 gem 'jbuilder', '~> 2.5' # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jquery-rails', '~> 4.3.1'
 gem 'mini_racer', platforms: :ruby
-gem 'net-ldap', '~> 0.15.0'
+gem 'net-ldap', '~> 0.16.0'
 gem 'puma', '~> 3.11' # Use Puma as the app server
 gem 'rails', '~> 5.2.3' # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'react-rails'
