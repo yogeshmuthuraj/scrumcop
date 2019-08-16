@@ -51,6 +51,7 @@ GEM
     babel-transpiler (0.7.0)
       babel-source (>= 4.0, < 6)
       execjs (~> 2.0)
+    bcrypt_pbkdf (1.0.1)
     bindex (0.8.1)
     bootsnap (1.4.4)
       msgpack (~> 1.0)
@@ -78,6 +79,7 @@ GEM
     concurrent-ruby (1.1.5)
     connection_pool (2.2.2)
     crass (1.0.4)
+    ed25519 (1.2.4)
     erubi (1.8.0)
     erubis (2.7.0)
     execjs (2.7.0)
@@ -242,6 +244,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  bcrypt_pbkdf
   bootsnap (>= 1.1.0)
   bootstrap-sass (~> 3.4.1)
   capistrano
@@ -249,6 +252,7 @@ DEPENDENCIES
   capistrano-rails
   capistrano-rvm
   capistrano3-puma
+  ed25519
   haml-rails (~> 1.0.0)
   jbuilder (~> 2.5)
   jquery-rails (~> 4.3.1)

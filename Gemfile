@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '2.5.3'
+ruby '2.4.1'
 
 # gem 'bcrypt', '~> 3.1.7' # Use ActiveModel has_secure_password
 # gem 'redis', '~> 4.0' # Use Redis adapter to run Action Cable in production
@@ -29,6 +29,9 @@ gem 'capistrano-rvm',     require: false
 gem 'capistrano-rails',   require: false
 gem 'capistrano-bundler', require: false
 gem 'capistrano3-puma',   require: false
+
+gem 'ed25519'
+gem 'bcrypt_pbkdf'
 
 group :development do
   # Access an interactive console on exception pages or by calling 'console' anywhere in the code.
