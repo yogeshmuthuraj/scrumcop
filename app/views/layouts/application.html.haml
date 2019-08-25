@@ -9,6 +9,11 @@
     = javascript_include_tag 'application', 'data-turbolinks-track': 'reload'
     = javascript_pack_tag 'application'
   %body
-    = react_component('layouts/Header')
+    = react_component('layouts/Header', { data: session[:associate] })
+    %div{ class: 'container-fluid' }
+      - flash.each do |key, value|
+        .alert{ class: "alert alert-#{key == 'notice' ? 'success' : key }" }
+          %button.close{ data: { dismiss: 'alert' } } x
+          %strong= value
     = yield
     = react_component('layouts/Footer')

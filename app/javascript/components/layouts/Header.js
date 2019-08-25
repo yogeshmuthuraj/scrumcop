@@ -16,9 +16,9 @@ class Header extends React.Component {
         isAssociatesActive = 'active';
         break;
       default:
-
+        // no-op
     }
-    console.log(window.location.pathname);
+
     return (
       <nav className='navbar navbar-inverse'>
         <div className='container-fluid'>
@@ -30,9 +30,9 @@ class Header extends React.Component {
             <li className={isTeamsActive}><a href='/teams'>Teams</a></li>
             <li className={isAssociatesActive}><a href='/associates'>Associates</a></li>
           </ul>
-          <ul className='nav navbar-nav pull-right'>
+          {this.props.data && <ul className='nav navbar-nav pull-right'>
             <li><a href='/logout'>Logout</a></li>
-          </ul>
+          </ul>}
           <form className='navbar-form pull-right' action='/search'>
             <div className='input-group'>
               <input type='text' className='form-control' placeholder='Search' />
