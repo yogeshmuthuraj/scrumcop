@@ -1,10 +1,6 @@
-body {
-  padding-left: 10%;
-  padding-right: 10%;
-}
-
-.login-box {
-  top: 10%;
+.body-yield {
+  padding-left: 5%;
+  padding-right: 5%;
 }
 
 .footer {
@@ -13,4 +9,14 @@ body {
   position: fixed;
   text-align: center;
   width: 100%;
+}
+
+@-moz-document url-prefix() {
+  .search-btn {
+    padding-top: 6px !important;
+  }
+}
+
+.search-btn {
+  padding-top: 7px;
 }

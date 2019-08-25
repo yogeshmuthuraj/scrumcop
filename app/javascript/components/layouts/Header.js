@@ -20,25 +20,25 @@ class Header extends React.Component {
     }
 
     return (
-      <nav className='navbar navbar-inverse'>
-        <div className='container-fluid'>
-          <div className='navbar-header'>
-            <a className='navbar-brand' href='#'>Tested</a>
+      <nav className="navbar navbar-default flat">
+        <div className="container-fluid pad-left-15-pct pad-right-15-pct">
+          <div className="navbar-header">
+            <a className="navbar-brand" href="/">Tested</a>
           </div>
-          <ul className='nav navbar-nav'>
-            <li className={isHomeActive}><a href='/'>Home</a></li>
-            <li className={isTeamsActive}><a href='/teams'>Teams</a></li>
-            <li className={isAssociatesActive}><a href='/associates'>Associates</a></li>
+          <ul className="nav navbar-nav">
+            <li className={isHomeActive}><a href="/">Home</a></li>
+            <li className={isTeamsActive}><a href="/teams">Teams</a></li>
+            <li className={isAssociatesActive}><a href="/associates">Associates</a></li>
           </ul>
-          {this.props.data && <ul className='nav navbar-nav pull-right'>
-            <li><a href='/logout'>Logout</a></li>
+          {this.props.data && <ul className="nav navbar-nav pull-right">
+            <li><a href="/logout">Logout</a></li>
           </ul>}
-          <form className='navbar-form pull-right' action='/search'>
-            <div className='input-group'>
-              <input type='text' className='form-control' placeholder='Search' />
-              <div className='input-group-btn'>
-                <button className='btn btn-default' type='submit'>
-                  <i className='glyphicon glyphicon-search'></i>
+          <form className="navbar-form pull-right" action="/search">
+            <div className="input-group">
+              <input type="text" className="form-control" placeholder="Search" />
+              <div className="input-group-btn">
+                <button className="btn btn-default search-btn" type="submit">
+                  <i className="glyphicon glyphicon-search"></i>
                 </button>
               </div>
             </div>

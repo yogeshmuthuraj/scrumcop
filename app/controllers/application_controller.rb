@@ -4,15 +4,15 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
 
   rescue_from AssociateService::LDAPAuthenticationFailure do |_error|
-    rescue_from_authentication_errors 'LDAP Authentication Failure, Check your credentials and try again'
+    rescue_from_authentication_errors 'Login failed, Check your credentials and try again'
   end
 
   rescue_from PasswordEncryptor::EncryptError do |_error|
-    rescue_from_authentication_errors 'LDAP Authentication Failure, Check your credentials and try again'
+    rescue_from_authentication_errors 'Login failed, Check your credentials and try again'
   end
 
   rescue_from PasswordEncryptor::DecryptError do |_error|
-    rescue_from_authentication_errors 'LDAP Authentication Failure, Check your credentials and try again'
+    rescue_from_authentication_errors 'Login failed, Check your credentials and try again'
   end
 
   rescue_from OpenSSL::Cipher::CipherError do |_error|
@@ -29,6 +29,10 @@ class ApplicationController < ActionController::Base
 
   def associate_service
     @associate_service ||= AssociateService.new(session[:associate_id], PasswordEncryptor.decrypt(session[:password]))
+  end
+
+  def associate_logged_in?
+    session[:associate]
   end
 
   private

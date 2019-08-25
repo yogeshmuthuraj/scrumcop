@@ -1,6 +1,6 @@
 class HomeController < ApplicationController
-  def login
-    if session[:associate_id]
+  def index
+    if associate_logged_in?
       render :template => 'layouts/landing', locals: { associate: session[:associate] }
     else
       render 'layouts/login'
