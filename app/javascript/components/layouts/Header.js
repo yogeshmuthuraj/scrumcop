@@ -3,6 +3,22 @@ import PropTypes from 'prop-types'
 
 class Header extends React.Component {
   render() {
+    let isHomeActive, isTeamsActive, isAssociatesActive;
+
+    switch (window.location.pathname) {
+      case '/':
+        isHomeActive = 'active';
+        break;
+      case '/teams':
+        isTeamsActive = 'active';
+        break;
+      case '/associates':
+        isAssociatesActive = 'active';
+        break;
+      default:
+
+    }
+    console.log(window.location.pathname);
     return (
       <nav className='navbar navbar-inverse'>
         <div className='container-fluid'>
@@ -10,11 +26,14 @@ class Header extends React.Component {
             <a className='navbar-brand' href='#'>Tested</a>
           </div>
           <ul className='nav navbar-nav'>
-            <li className='active'><a href='#'>Home</a></li>
-            <li><a href='#'>Teams</a></li>
-            <li><a href='#'>{this.props.data}</a></li>
+            <li className={isHomeActive}><a href='/'>Home</a></li>
+            <li className={isTeamsActive}><a href='/teams'>Teams</a></li>
+            <li className={isAssociatesActive}><a href='/associates'>Associates</a></li>
           </ul>
-          <form className='navbar-form navbar-left pull-right' action='/action_page.php'>
+          <ul className='nav navbar-nav pull-right'>
+            <li><a href='/logout'>Logout</a></li>
+          </ul>
+          <form className='navbar-form pull-right' action='/search'>
             <div className='input-group'>
               <input type='text' className='form-control' placeholder='Search' />
               <div className='input-group-btn'>

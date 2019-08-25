@@ -1,7 +1,7 @@
 class HomeController < ApplicationController
   def login
     if session[:associate_id]
-      render :template => 'layouts/landing'
+      render :template => 'layouts/landing', locals: { associate: session[:associate] }
     else
       render 'layouts/login'
     end
@@ -29,10 +29,7 @@ class HomeController < ApplicationController
     if associate_logged_in
       set_associate
 
-      p 'debugy'
-      p session[:associate]
-
-      render :template => 'layouts/assdata', locals: { associate: session[:associate] }
+      render :template => 'layouts/landing', locals: { associate: session[:associate] }
     else
       redirect_to root_path, flash: { danger: 'Authentication Failure. Check your credentials and try again' }
     end

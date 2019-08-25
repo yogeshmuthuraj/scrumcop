@@ -1,20 +1,9 @@
-!!!
-%html
-  %head
-    %meta{:content => 'text/html; charset=UTF-8', 'http-equiv' => 'Content-Type'}
-    %title Scrumcop
-    = csrf_meta_tags
-    = csp_meta_tag
-    = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload'
-    = javascript_include_tag 'application', 'data-turbolinks-track': 'reload'
-    = javascript_pack_tag 'application'
-  %body
-    = form_tag(login_path, class: 'col-sm-4 col-sm-offset-4 jumbotron login-box', method: 'post') do
-      %h5.text-center.text-danger
-        Login
-      %br
-      .form-group
-        %input#associate-id.form-control{ name: 'associate_id', type: 'text', autocomplete: 'associate-id', placeholder: 'Enter Associate Id' }
-      .form-group
-        %input#pwd.form-control{ name: 'password', type: 'password', autocomplete: 'password', placeholder: 'Enter Password'}
-      %button.btn.btn-primary#associate-login{ type: 'submit' } Login
+= form_tag(login_path, class: 'col-sm-4 col-sm-offset-4 jumbotron login-box', method: 'post') do
+  %h5.text-center.text-danger
+    Login
+  %br
+  .form-group
+    %input#associate-id.form-control{ name: 'associate_id', type: 'text', autocomplete: 'associate-id', placeholder: 'Enter Associate Id' }
+  .form-group
+    %input#pwd.form-control{ name: 'password', type: 'password', autocomplete: 'password', placeholder: 'Enter Password'}
+  %button.btn.btn-primary#associate-login{ type: 'submit' } Login

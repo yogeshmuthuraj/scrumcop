@@ -24,8 +24,6 @@ class AssociateService
    ldap.search(base: ENV['BASE'], filter: filter_by_employee_id,
                 return_result: true) do |entry|
       entry.each do |attribute, values|
-        p  'debugy entry'
-        p entry
         case attribute
         when :cn
           associate_data[:name] = values.last
