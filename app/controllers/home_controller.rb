@@ -1,7 +1,8 @@
 class HomeController < ApplicationController
+  # Note: before_action :authorize is not enabled for this controller
   def index
     if associate_logged_in?
-      render :template => 'layouts/landing', locals: { associate: session[:associate] }
+      render :template => 'associates/show', locals: { associate: session[:associate] }
     else
       render 'layouts/login'
     end
@@ -29,7 +30,7 @@ class HomeController < ApplicationController
     if associate_logged_in
       set_associate
 
-      render :template => 'layouts/landing', locals: { associate: session[:associate] }
+      render :template => 'associates/show', locals: { associate: session[:associate] }
     else
       redirect_to root_path, flash: { danger: 'Authentication Failure. Check your credentials and try again' }
     end

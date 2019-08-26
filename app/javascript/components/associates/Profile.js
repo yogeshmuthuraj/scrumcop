@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
-class Assdata extends React.Component {
+class Profile extends React.Component {
   render() {
     console.log('data');
     console.log(this.props.data);
@@ -16,7 +16,7 @@ class Assdata extends React.Component {
   }
 }
 
-Assdata.propTypes = {
+Profile.propTypes = {
   greeting: PropTypes.string
 };
-export default Assdata
+export default Profile
