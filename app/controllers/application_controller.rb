@@ -35,6 +35,10 @@ class ApplicationController < ActionController::Base
     session[:associate]
   end
 
+  def render_associate_profile
+    render :template => 'associates/show', locals: { associate_data: session[:associate] }
+  end
+
   private
 
   def rescue_from_authentication_errors(message)

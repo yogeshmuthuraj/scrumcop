@@ -3,7 +3,7 @@ class AssociatesController < ApplicationController
 
   def show
     if associate_logged_in?
-      render :template => 'associates/show', locals: { associate: session[:associate] }
+      render_associate_profile
     else
       render 'layouts/login'
     end
