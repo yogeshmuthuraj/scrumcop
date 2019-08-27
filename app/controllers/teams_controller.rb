@@ -9,6 +9,15 @@ class TeamsController < ApplicationController
     @team = Team.new
   end
 
+  def edit
+    p ' debugy'
+    p params
+
+    @team = Team.find(params[:id])
+
+    render :edit
+  end
+
   def create
     @team = Team.new(team_params)
     @team.created_by = session[:associate_id]

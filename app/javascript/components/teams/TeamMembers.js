@@ -4,7 +4,7 @@ import PropTypes from 'prop-types'
 class TeamMembers extends React.Component {
   render() {
     return (
-      <table className="table table-striped table-bordered table-hover data-table">
+      <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50%">
         <thead>
           <tr>
             <th>Associates</th>
