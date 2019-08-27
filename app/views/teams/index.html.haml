@@ -7,6 +7,7 @@
   %tbody
     - @teams.each do |team|
       %tr
-        %td= team.name
+        %td
+          %a{ href: "teams/#{team.id}"}= team.name
         %td= team.description
         %td= team.creator.try(:name)

@@ -11,9 +11,6 @@ class TeamsController < ApplicationController
 
   def create
     @team = Team.new(team_params)
-    p 'debugy'
-    p @team
-    p session[:associate_id]
     @team.created_by = session[:associate_id]
 
     respond_to do |format|
@@ -23,6 +20,12 @@ class TeamsController < ApplicationController
         format.html { render :new }
       end
     end
+  end
+
+  def show
+    @team = Team.find(params[:id])
+
+    render :show
   end
 
   private
