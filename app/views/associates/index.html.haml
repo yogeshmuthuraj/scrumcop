@@ -1,1 +1,11 @@
-This is associates page
+%table.table.table-striped.table-bordered.table-hover.data-table
+  %thead
+    %tr
+      %th Associate
+      %th Team
+  %tbody
+    - @associates.each do |associate|
+      %tr
+        %td
+          %a{ href: "associates/#{associate.id}"}= associate.name
+        %td= associate.teams

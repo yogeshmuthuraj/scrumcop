@@ -36,7 +36,6 @@ class Profile extends React.Component {
           <h6>{this.props.associate_data['associate_id']}</h6>
           <h6>{this.props.associate_data['email']}</h6>
         </div>
-        <a href="/teams/new" id="btn-create-team" className="btn btn-primary pull-right" type="submit">Create Team</a>
         <br />
         {this.extractTeams()}
       </div>
