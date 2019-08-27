@@ -1,0 +1,8 @@
+- if @team.errors.any?
+  #error_explanation.alert.alert-danger
+    %h5= "#{pluralize(@team.errors.count, "error")} prohibited this Team from being created:"
+    %button.close{ data: { dismiss: 'alert' } } x
+    %ul
+      - @team.errors.full_messages.each do |msg|
+        %li= msg
+= react_component('teams/CreateTeamForm')

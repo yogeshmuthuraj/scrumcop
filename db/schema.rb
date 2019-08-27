@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_08_14_122106) do
+ActiveRecord::Schema.define(version: 2019_08_27_041937) do
 
   create_table "associates", id: :string, force: :cascade do |t|
     t.string "name"
@@ -18,6 +18,22 @@ ActiveRecord::Schema.define(version: 2019_08_14_122106) do
     t.string "extensionattribute6"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "associates_teams", id: false, force: :cascade do |t|
+    t.integer "team_id", null: false
+    t.integer "associate_id", null: false
+    t.index ["associate_id", "team_id"], name: "index_associates_teams_on_associate_id_and_team_id"
+    t.index ["team_id", "associate_id"], name: "index_associates_teams_on_team_id_and_associate_id"
+  end
+
+  create_table "teams", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "created_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_teams_on_name"
   end
 
 end

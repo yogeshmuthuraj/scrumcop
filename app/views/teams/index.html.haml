@@ -1,1 +1,12 @@
-This is teams page
+%table.table.table-striped.table-bordered.table-hover{ class: 'data-table' }
+  %thead
+    %tr
+      %th Team
+      %th Description
+      %th Created by
+  %tbody
+    - @teams.each do |team|
+      %tr
+        %td= team.name
+        %td= team.description
+        %td= team.creator.try(:name)

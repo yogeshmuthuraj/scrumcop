@@ -32,7 +32,7 @@ class HomeController < ApplicationController
 
       render_associate_profile
     else
-      redirect_to root_path, flash: { danger: 'Authentication Failure. Check your credentials and try again' }
+      redirect_to root_path, flash: { danger: 'Authentication Failure, Check your credentials and try again' }
     end
   end
 end

@@ -39,6 +39,17 @@ class ApplicationController < ActionController::Base
     render :template => 'associates/show', locals: { associate_data: session[:associate] }
   end
 
+  unless Rails.application.config.consider_all_requests_local
+    rescue_from ActionController::RoutingError, with: -> { render_404  }
+  end
+
+  def render_404
+    respond_to do |format|
+      format.html { render template: 'errors/not_found', status: 404 }
+      format.all { render nothing: true, status: 404 }
+    end
+  end
+
   private
 
   def rescue_from_authentication_errors(message)
@@ -56,6 +67,7 @@ class ApplicationController < ActionController::Base
     existing_associate = Associate.find_by_id(session[:associate_id])
 
     if existing_associate
+      p 'debugy existing assocaite'
       associate_data = { associate_id: existing_associate.id }
       associate_data[:email] = existing_associate.email
       associate_data[:name] = existing_associate.name
@@ -63,6 +75,7 @@ class ApplicationController < ActionController::Base
 
       associate_data
     else
+      p 'debugy new assocaite'
       service_data = associate_service.associate
 
       Associate.create!(
