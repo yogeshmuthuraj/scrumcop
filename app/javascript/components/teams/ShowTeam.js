@@ -12,22 +12,24 @@ class ShowTeam extends React.Component {
     const editTeamBtnclassName = this.props.associate_data['associate_id'] === this.props.owner_data.id ? '' : 'invisible';
 
     return (
-      <div className="row">
-        <div className="col-sm-4">
-          <h3>{this.props.team['name']}</h3>
-          <h6>{this.props.team['description']}</h6>
-          <h6>{`${this.props.owner_data.name} (owner)`}</h6>
-          <br />
-          {this.extractTeamMembers()}
-        </div>
+      <div>
         <a
-          href={`/teams/${teamId}/edit`} id="btn-create-team"
+          href={`/teams/${teamId}/edit`} id="btn-edit-team"
           className={`btn btn-primary pull-right margin-bottom-20 ${editTeamBtnclassName}`} type="submit"
         >
           Edit Team
         </a>
-        <div className="col-sm-8">
-          {this.extractTeamMembers()}
+        <div className="row">
+          <div className="col-sm-4">
+            <h3>{this.props.team['name']}</h3>
+            <h6>{this.props.team['description']}</h6>
+            <h6>{`${this.props.owner_data.name} (owner)`}</h6>
+            <br />
+            {this.extractTeamMembers()}
+          </div>
+          <div className="col-sm-8">
+            {this.extractTeamMembers()}
+          </div>
         </div>
       </div>
     );

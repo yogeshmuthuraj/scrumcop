@@ -4,8 +4,8 @@ Rails.application.routes.draw do
 
   get '/logout', to: 'home#destroy_session'
   post '/login', to: 'home#associate'
-
+  post '/teams/:id/edit', to: 'teams#update'
 
   resources :associates, only: [:index, :new, :create, :show]
-  resources :teams, only: [:index, :new, :create, :show, :update, :edit]
+  resources :teams, only: [:index, :new, :create, :show, :update, :edit, :destroy]
 end

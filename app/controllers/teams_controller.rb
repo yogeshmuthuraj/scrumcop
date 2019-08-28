@@ -10,9 +10,6 @@ class TeamsController < ApplicationController
   end
 
   def edit
-    p ' debugy'
-    p params
-
     @team = Team.find(params[:id])
 
     render :edit
@@ -35,6 +32,22 @@ class TeamsController < ApplicationController
     @team = Team.find(params[:id])
 
     render :show
+  end
+
+  def update
+    @team = Team.find_by!(id: params[:id])
+
+    respond_to do |format|
+      @team.update!(
+        name: params[:name],
+        description: params[:description]
+      )
+      format.html { redirect_to team_path, notice: 'Team successfully updated' }
+    end
+  rescue Net::ReadTimeout, ActiveRecord::RecordInvalid, ActiveRecord::RecordNotSaved, ActiveRecord::RecordNotFound => error
+    respond_to do |format|
+      format.html { redirect_to edit_team_path, flash: { danger: error } }
+    end
   end
 
   private
