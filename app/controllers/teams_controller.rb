@@ -20,8 +20,8 @@ class TeamsController < ApplicationController
     @team.created_by = session[:associate_id]
 
     respond_to do |format|
-      if @team.save
-        format.html { redirect_to teams_path, notice: 'Team successfully created' }
+      if @team.save!
+        format.html { redirect_to team_path(@team.id), notice: 'Team successfully created' }
       else
         format.html { render :new }
       end
@@ -36,17 +36,30 @@ class TeamsController < ApplicationController
 
   def update
     @team = Team.find_by!(id: params[:id])
+    @team.update!(
+      name: params[:name],
+      description: params[:description]
+    )
 
     respond_to do |format|
-      @team.update!(
-        name: params[:name],
-        description: params[:description]
-      )
       format.html { redirect_to team_path, notice: 'Team successfully updated' }
     end
   rescue Net::ReadTimeout, ActiveRecord::RecordInvalid, ActiveRecord::RecordNotSaved, ActiveRecord::RecordNotFound => error
     respond_to do |format|
       format.html { redirect_to edit_team_path, flash: { danger: error } }
+    end
+  end
+
+  def destroy
+    @team = Team.find_by!(id: params[:id])
+    @team.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to teams_path, notice: 'Team successfully deleted' }
+    end
+  rescue Net::ReadTimeout, ActiveRecord::RecordInvalid, ActiveRecord::RecordNotDestroyed, ActiveRecord::RecordNotFound => error
+    respond_to do |format|
+      format.html { redirect_to team_path, flash: { danger: error } }
     end
   end
 

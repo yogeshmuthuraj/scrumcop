@@ -22,8 +22,8 @@ class ShowTeam extends React.Component {
         <div className="row">
           <div className="col-sm-4">
             <h3>{this.props.team['name']}</h3>
-            <h6>{this.props.team['description']}</h6>
-            <h6>{`${this.props.owner_data.name} (owner)`}</h6>
+            <h5>{this.props.team['description']}</h5>
+            <h5>{`${this.props.owner_data.name} (owner)`}</h5>
             <br />
             {this.extractTeamMembers()}
           </div>

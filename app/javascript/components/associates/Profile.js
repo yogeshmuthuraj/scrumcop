@@ -33,8 +33,8 @@ class Profile extends React.Component {
       <div>
         <div>
           <h3>{this.props.associate_data['name']}</h3>
-          <h6>{this.props.associate_data['associate_id']}</h6>
-          <h6>{this.props.associate_data['email']}</h6>
+          <h5>{this.props.associate_data['associate_id']}</h5>
+          <h5>{this.props.associate_data['email']}</h5>
         </div>
         <br />
         {this.extractTeams()}

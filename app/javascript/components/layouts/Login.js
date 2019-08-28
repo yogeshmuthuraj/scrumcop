@@ -13,7 +13,7 @@ class Login extends React.Component {
           <input type="hidden" name="authenticity_token" value={$("meta[name='csrf-token']").attr("content")} />
           <input
             id="associate-id" className="form-control" name="associate_id" type="text" autoComplete="associate_id"
-            placeholder="associate id" required
+            placeholder="associate id" autoFocus required
           />
         </div>
         <div className="form-group">
@@ -22,7 +22,7 @@ class Login extends React.Component {
             placeholder="password" required
           />
         </div>
-        <button id="btn-login" className="btn btn-block btn-default" type="submit">Login</button>
+        <button id="btn-login" className="btn btn-block btn-primary" type="submit">Login</button>
       </form>
     );
   }

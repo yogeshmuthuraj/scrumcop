@@ -4,15 +4,15 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
 
   rescue_from AssociateService::LDAPAuthenticationFailure do |_error|
-    rescue_from_authentication_errors 'Login failed, Check your credentials and try again'
+    rescue_from_authentication_errors 'Login failed, check your credentials and try again'
   end
 
   rescue_from PasswordEncryptor::EncryptError do |_error|
-    rescue_from_authentication_errors 'Login failed, Check your credentials and try again'
+    rescue_from_authentication_errors 'Login failed, check your credentials and try again'
   end
 
   rescue_from PasswordEncryptor::DecryptError do |_error|
-    rescue_from_authentication_errors 'Login failed, Check your credentials and try again'
+    rescue_from_authentication_errors 'Login failed, check your credentials and try again'
   end
 
   rescue_from OpenSSL::Cipher::CipherError do |_error|

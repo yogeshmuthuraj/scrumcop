@@ -2,6 +2,12 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 class CreateTeamForm extends React.Component {
+  goBack(event) {
+    event.preventDefault();
+
+    window.history.back();
+  }
+
   render() {
     return (
       <form action="/teams" className="col-sm-4 col-sm-offset-4 jumbotron" method="post" name="team">
@@ -13,7 +19,7 @@ class CreateTeamForm extends React.Component {
           <input type="hidden" name="authenticity_token" value={$("meta[name='csrf-token']").attr("content")} />
           <input
             id="team-name" className="form-control" name="name" type="text" autoComplete="team-name"
-            placeholder="name" required
+            placeholder="name" autoFocus required
           />
         </div>
         <div className="form-group">
@@ -22,7 +28,8 @@ class CreateTeamForm extends React.Component {
             placeholder="description" rows="4" cols="50" required
           />
         </div>
-        <button id="btn-login" className="btn btn-block btn-default" type="submit">Create</button>
+        <button id="btn-cancel" className="btn btn-default" onClick={(event) => this.goBack(event)}>Cancel</button>
+        <button id="btn-login" className="btn btn-primary pull-right" type="submit">Create</button>
       </form>
     );
   }

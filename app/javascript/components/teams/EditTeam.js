@@ -13,24 +13,24 @@ class EditTeam extends React.Component {
     window.history.back();
   }
 
-  deleteTeam(event) {
-    event.preventDefault();
-
-    // Ajax
-  }
-
   render() {
     const teamId = this.props.team['id'];
 
     return (
       <div>
-        <button id="btn-delete" className="btn btn-danger pull-right" onClick={(event) => this.deleteTeam(event)}>Delete Team</button>
+        <a
+          href={`/teams/${teamId}`} id="btn-delete"
+          className="btn btn-danger pull-right"
+          data-method="delete"
+        >
+          Delete Team
+        </a>
         <form action={`/teams/${teamId}/edit`} className="col-sm-4 col-sm-offset-4 jumbotron" method="POST" name="team">
           <div className="form-group">
             <input type="hidden" name="authenticity_token" value={$("meta[name='csrf-token']").attr("content")} />
             <input
               id="team-name" className="form-control" name="name" type="text" autoComplete="team-name"
-              placeholder="name" defaultValue={this.props.team['name']} required
+              placeholder="name" defaultValue={this.props.team['name']} autoFocus required
             />
           </div>
           <div className="form-group">

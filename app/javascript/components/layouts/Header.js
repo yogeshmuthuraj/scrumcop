@@ -2,6 +2,12 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 class Header extends React.Component {
+  componentDidMount() {
+    $(document).ready(function(){
+      $('[data-toggle="popover"]').popover({ html: true })
+    });
+  }
+
   render() {
     let isHomeActive, isTeamsActive, isAssociatesActive;
 
@@ -31,7 +37,11 @@ class Header extends React.Component {
             <li className={isAssociatesActive}><a href="/associates">Associates</a></li>
           </ul>
           {this.props.associate_data && <ul className="nav navbar-nav pull-right">
-            <li><a href="/logout">Logout</a></li>
+            <li>
+              <a href="#" data-toggle="popover" data-content="<a href='/logout'>Logout</a>" data-placement="bottom">
+                {this.props.associate_data['name']} <span class="glyphicon glyphicon-triangle-bottom font-10" />
+              </a>
+            </li>
           </ul>}
           <form className="navbar-form pull-right" action="/search">
             <div className="input-group">
