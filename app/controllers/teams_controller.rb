@@ -52,7 +52,12 @@ class TeamsController < ApplicationController
 
   def destroy
     @team = Team.find_by!(id: params[:id])
-    @team.destroy!
+
+    if @team.created_by == session[:associate_id]
+      @team.destroy!
+    else
+      raise ActiveRecord::RecordNotDestroyed
+    end
 
     respond_to do |format|
       format.html { redirect_to teams_path, notice: 'Team successfully deleted' }

@@ -39,7 +39,7 @@ class Header extends React.Component {
           {this.props.associate_data && <ul className="nav navbar-nav pull-right">
             <li>
               <a href="#" data-toggle="popover" data-content="<a href='/logout'>Logout</a>" data-placement="bottom">
-                {this.props.associate_data['name']} <span class="glyphicon glyphicon-triangle-bottom font-10" />
+                {this.props.associate_data['name']} <span className="glyphicon glyphicon-triangle-bottom font-10" />
               </a>
             </li>
           </ul>}
