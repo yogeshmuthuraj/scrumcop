@@ -67,22 +67,22 @@ class ApplicationController < ActionController::Base
     existing_associate = Associate.find_by_id(session[:associate_id])
 
     if existing_associate
-      p 'debugy existing assocaite'
       associate_data = { associate_id: existing_associate.id }
       associate_data[:email] = existing_associate.email
       associate_data[:name] = existing_associate.name
-      associate_data[:manager] = existing_associate.extensionattribute6
+      associate_data[:manager] = existing_associate.manager
+      associate_data[:thumbnail] = existing_associate.thumbnail
 
       associate_data
     else
-      p 'debugy new assocaite'
       service_data = associate_service.associate
 
       Associate.create!(
         id: service_data[:associate_id],
         name: service_data[:name],
         email: service_data[:email],
-        extensionattribute6: service_data[:extensionattribute6]
+        manager: service_data[:manager],
+        thumbnail: service_data[:thumbnail]
       )
 
       service_data

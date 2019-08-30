@@ -29,9 +29,12 @@ class Profile extends React.Component {
   }
 
   render() {
+    const associateId = this.props.associate_data['associate_id'];
+
     return (
       <div>
         <div>
+          <img src={`/associates/${associateId}/thumbnail`} width="64px" height="64px" alt="thumbnail" className="img-rounded" />
           <h3>{this.props.associate_data['name']}</h3>
           <h5>{this.props.associate_data['associate_id']}</h5>
           <h5>{this.props.associate_data['email']}</h5>

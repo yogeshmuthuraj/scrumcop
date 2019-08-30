@@ -5,6 +5,11 @@ class AssociatesController < ApplicationController
     @associates = Associate.all.order('created_at desc')
   end
 
+  def thumbnail
+    @associate = Associate.find(params[:id])
+    send_data @associate.thumbnail, type: 'image/jpeg', disposition: 'inline'
+  end
+
   def show
     if associate_logged_in?
       render_associate_profile

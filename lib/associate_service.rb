@@ -30,7 +30,11 @@ class AssociateService
         when :mail
           associate_data[:email] = values.last
         when :extensionattribute6
-          associate_data[:extensionattribute6] = values.last
+          associate_data[:manager] = values.last
+        when :thumbnailphoto
+          associate_data[:thumbnail] = values.last
+        when :extensionattribute11
+          associate_data[:business_unit] = values.last
         end
       end
     end

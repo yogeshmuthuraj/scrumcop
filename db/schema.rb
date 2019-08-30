@@ -15,7 +15,8 @@ ActiveRecord::Schema.define(version: 2019_08_27_041937) do
   create_table "associates", id: :string, force: :cascade do |t|
     t.string "name"
     t.string "email"
-    t.string "extensionattribute6"
+    t.string "manager"
+    t.binary "thumbnail", limit: 102400
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

@@ -6,6 +6,9 @@ Rails.application.routes.draw do
   post '/login', to: 'home#associate'
   post '/teams/:id/edit', to: 'teams#update'
 
-  resources :associates, only: [:index, :new, :create, :show]
+  resources :associates, only: [:index, :new, :create, :show] do
+    get :thumbnail, on: :member
+  end
+
   resources :teams, only: [:index, :new, :create, :show, :update, :edit, :destroy]
 end
