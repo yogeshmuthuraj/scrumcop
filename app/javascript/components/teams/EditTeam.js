@@ -10,10 +10,18 @@ class EditTeam extends React.Component {
       associateSearchResult: null,
       showError: false,
       members: null,
+      searchLoading: false,
     };
 
     Object.getOwnPropertyNames(EditTeam.prototype).forEach((method) => {
       this[method] = this[method].bind(this);
+    });
+  }
+
+  componentDidMount() {
+    $('#addUserModal').on('hidden.bs.modal', () => {
+      $('#associate-search-bar').val('');
+      this.setState({ associateSearchResult: null });
     });
   }
 
@@ -32,7 +40,10 @@ class EditTeam extends React.Component {
 
     const searchText = $('#associate-search-bar').val();
 
-    this.setState({ associateSearchResult: null });
+    this.setState({
+      associateSearchResult: null,
+      searchLoading: true,
+    });
 
     $.ajax({
       type: 'POST',
@@ -42,6 +53,9 @@ class EditTeam extends React.Component {
       },
       error: (error) => {
         this.setState({ showError: true });
+      },
+      complete: () => {
+        this.setState({ searchLoading: false });
       }
     });
   }
