@@ -35,7 +35,4 @@ class CreateTeamForm extends React.Component {
   }
 }
 
-CreateTeamForm.propTypes = {
-  greeting: PropTypes.string
-};
-export default CreateTeamForm
+export default CreateTeamForm;

@@ -28,7 +28,4 @@ class Login extends React.Component {
   }
 }
 
-Login.propTypes = {
-  greeting: PropTypes.string
-};
-export default Login
+export default Login;

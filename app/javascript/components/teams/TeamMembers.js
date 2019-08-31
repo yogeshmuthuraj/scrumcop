@@ -26,7 +26,4 @@ class TeamMembers extends React.Component {
   }
 }
 
-TeamMembers.propTypes = {
-  greeting: PropTypes.string
-};
-export default TeamMembers
+export default TeamMembers;

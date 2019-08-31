@@ -17,11 +17,14 @@ class AssociateService
   end
 
   # Associate data - a Hash with associate details
-  def associate
-    associate_data = {}
-    associate_data[:associate_id] = associate_id.upcase
+  def associate(search_associate_id = nil)
+    p 'debugy search_associate_id'
+    p search_associate_id
 
-   ldap.search(base: ENV['BASE'], filter: filter_by_employee_id,
+    associate_data = {}
+    associate_data[:associate_id] = search_associate_id || associate_id.upcase
+
+   ldap.search(base: ENV['BASE'], filter: filter_by_employee_id(search_associate_id || associate_id),
                 return_result: true) do |entry|
       entry.each do |attribute, values|
         case attribute
@@ -32,7 +35,7 @@ class AssociateService
         when :extensionattribute6
           associate_data[:manager] = values.last
         when :thumbnailphoto
-          associate_data[:thumbnail] = values.last
+          associate_data[:thumbnail] = values.last unless search_associate_id.nil?
         when :extensionattribute11
           associate_data[:business_unit] = values.last
         end
@@ -61,7 +64,7 @@ class AssociateService
   end
 
   # setup the LDAP search filters by employeeId
-  def filter_by_employee_id
+  def filter_by_employee_id(associate_id)
     employee_id = associate_id[2..-1]
     Net::LDAP::Filter.eq('objectClass', 'person') &
       Net::LDAP::Filter.eq('objectClass', 'user') &

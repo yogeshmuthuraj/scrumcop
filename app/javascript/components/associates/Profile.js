@@ -46,7 +46,4 @@ class Profile extends React.Component {
   }
 }
 
-Profile.propTypes = {
-  greeting: PropTypes.string
-};
-export default Profile
+export default Profile;

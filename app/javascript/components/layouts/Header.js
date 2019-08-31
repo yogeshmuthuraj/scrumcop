@@ -59,7 +59,4 @@ class Header extends React.Component {
   }
 }
 
-Header.propTypes = {
-  greeting: PropTypes.string
-};
-export default Header
+export default Header;

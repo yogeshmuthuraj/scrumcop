@@ -17,4 +17,10 @@ class AssociatesController < ApplicationController
       render 'layouts/login'
     end
   end
+
+  def search_associate
+    render json: { associate_data: associate_service.associate(params[:id]).except(:thumbnail) }
+  rescue StandardError => error
+    render json: { error_message: "Search failed #{error}" }
+  end
 end

@@ -8,6 +8,7 @@ Rails.application.routes.draw do
 
   resources :associates, only: [:index, :new, :create, :show] do
     get :thumbnail, on: :member
+    post :search_associate, on: :member
   end
 
   resources :teams, only: [:index, :new, :create, :show, :update, :edit, :destroy]

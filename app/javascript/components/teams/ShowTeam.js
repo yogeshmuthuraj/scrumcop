@@ -36,7 +36,4 @@ class ShowTeam extends React.Component {
   }
 }
 
-ShowTeam.propTypes = {
-  greeting: PropTypes.string
-};
-export default ShowTeam
+export default ShowTeam;

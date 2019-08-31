@@ -11,7 +11,4 @@ class Footer extends React.Component {
   }
 }
 
-Footer.propTypes = {
-  greeting: PropTypes.string
-};
-export default Footer
+export default Footer;
