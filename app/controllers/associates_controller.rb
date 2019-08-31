@@ -17,6 +17,4 @@ class AssociatesController < ApplicationController
       render 'layouts/login'
     end
   end
-
-
 end

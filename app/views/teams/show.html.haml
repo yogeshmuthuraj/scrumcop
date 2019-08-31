@@ -1,1 +1,1 @@
-= react_component('teams/ShowTeam', { team: @team, owner_data: @team.creator, associate_data: session[:associate] })
+= react_component('teams/ShowTeam', { team: @team, owner_id: @team.creator.id, owner_name: @team.creator.name, associate_data: session[:associate] })

@@ -9,7 +9,7 @@ class ShowTeam extends React.Component {
 
   render() {
     const teamId = this.props.team['id'];
-    const editTeamBtnclassName = this.props.associate_data['associate_id'] === this.props.owner_data.id ? '' : 'invisible';
+    const editTeamBtnclassName = this.props.associate_data['associate_id'] === this.props.owner_id ? '' : 'invisible';
 
     return (
       <div>
@@ -23,7 +23,7 @@ class ShowTeam extends React.Component {
           <div className="col-sm-4">
             <h3>{this.props.team['name']}</h3>
             <h5>{this.props.team['description']}</h5>
-            <h5>{`${this.props.owner_data.name} (owner)`}</h5>
+            <h5>{`${this.props.owner_name} (owner)`}</h5>
             <br />
             {this.extractTeamMembers()}
           </div>
