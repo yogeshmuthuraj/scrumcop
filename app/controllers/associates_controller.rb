@@ -7,7 +7,7 @@ class AssociatesController < ApplicationController
 
   def thumbnail
     @associate = Associate.find(params[:id])
-    send_data @associate.thumbnail, type: 'image/jpeg', disposition: 'inline'
+    send_data @associate.thumbnail, type: 'image/jpeg', disposition: 'inline', stream: 'true'
   end
 
   def show

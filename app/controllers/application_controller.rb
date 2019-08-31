@@ -71,7 +71,6 @@ class ApplicationController < ActionController::Base
       associate_data[:email] = existing_associate.email
       associate_data[:name] = existing_associate.name
       associate_data[:manager] = existing_associate.manager
-      associate_data[:thumbnail] = existing_associate.thumbnail
 
       associate_data
     else
@@ -85,7 +84,7 @@ class ApplicationController < ActionController::Base
         thumbnail: service_data[:thumbnail]
       )
 
-      service_data
+      service_data.except(:thumbnail)
     end
   end
 end
