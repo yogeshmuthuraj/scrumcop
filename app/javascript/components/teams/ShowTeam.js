@@ -9,7 +9,7 @@ class ShowTeam extends React.Component {
 
   render() {
     const teamId = this.props.team['id'];
-    const editTeamBtnclassName = this.props.associate_data['associate_id'].toLowerCase() == this.props.owner_id ? '' : 'invisible';
+    const editTeamBtnclassName = this.props.associate_data['associate_id'].toUpperCase() == this.props.owner_id ? '' : 'invisible';
 
     return (
       <div>

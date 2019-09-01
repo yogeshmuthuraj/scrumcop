@@ -17,7 +17,7 @@ class TeamsController < ApplicationController
 
   def create
     @team = Team.new(team_params)
-    @team.created_by = session[:associate_id].downcase
+    @team.created_by = session[:associate_id].upcase
 
     respond_to do |format|
       if @team.save!
@@ -69,24 +69,22 @@ class TeamsController < ApplicationController
   end
 
   def add_associate
-    p 'debugy in team'
-    p params
     @team = Team.find_by!(id: params[:teamId])
-    associate_data = associate_service.associate(params[:id].downcase)
+    associate_data = associate_service.associate(params[:id].upcase)
 
-    existing_associate = Associate.find_by_id(params[:id].downcase)
+    existing_associate = Associate.find_by_id(params[:id].upcase)
 
     unless existing_associate
       ActiveRecord::Base.transaction do
         Associate.create!(
-          id: associate_data[:associate_id].downcase,
+          id: associate_data[:associate_id].upcase,
           name: associate_data[:name],
           email: associate_data[:email],
           manager: associate_data[:manager],
           thumbnail: associate_data[:thumbnail]
         )
 
-        @team.associates << Associate.find_by_id(params[:id].downcase)
+        @team.associates << Associate.find_by_id(params[:id].upcase)
       end
     else
       @team.associates << existing_associate

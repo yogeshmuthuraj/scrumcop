@@ -6,20 +6,20 @@ class AssociatesController < ApplicationController
   end
 
   def thumbnail
-    @associate = Associate.find(params[:id].downcase)
+    @associate = Associate.find(params[:id].upcase)
     send_data @associate.thumbnail, type: 'image/jpeg', disposition: 'inline', stream: 'true'
   end
 
   def show
-    if associate_logged_in?
-      render_associate_profile
-    else
-      render 'layouts/login'
-    end
+    @associate = Associate.find(params[:id].upcase)
+    formatted_associate = @associate.as_json.except('thumbnail')
+    formatted_associate['associate_id'] = formatted_associate.delete('id')
+
+    render :show, locals: { associate_data: formatted_associate }
   end
 
   def search_associate
-    render json: { associate_data: associate_service.associate(params[:id].strip.downcase).except(:thumbnail) }
+    render json: { associate_data: associate_service.associate(params[:id].strip.upcase).except(:thumbnail) }
   rescue StandardError => error
     render json: { error_message: "Search failed #{error}" }
   end
