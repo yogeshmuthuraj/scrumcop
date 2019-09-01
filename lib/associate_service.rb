@@ -17,14 +17,11 @@ class AssociateService
   end
 
   # Associate data - a Hash with associate details
-  def associate(search_associate_id = nil)
-    p 'debugy search_associate_id'
-    p search_associate_id
-
+  def associate(id = nil)
     associate_data = {}
-    associate_data[:associate_id] = search_associate_id || associate_id.upcase
+    associate_data[:associate_id] = id || associate_id
 
-   ldap.search(base: ENV['BASE'], filter: filter_by_employee_id(search_associate_id || associate_id),
+   ldap.search(base: ENV['BASE'], filter: filter_by_employee_id(id || associate_id),
                 return_result: true) do |entry|
       entry.each do |attribute, values|
         case attribute
@@ -35,7 +32,7 @@ class AssociateService
         when :extensionattribute6
           associate_data[:manager] = values.last
         when :thumbnailphoto
-          associate_data[:thumbnail] = values.last unless search_associate_id.nil?
+          associate_data[:thumbnail] = values.last
         when :extensionattribute11
           associate_data[:business_unit] = values.last
         end

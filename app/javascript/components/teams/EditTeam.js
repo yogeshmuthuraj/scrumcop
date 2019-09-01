@@ -97,6 +97,28 @@ class EditTeam extends React.Component {
     );
   }
 
+  addAssociate() {
+    event.preventDefault();
+
+    const associateId = $('#associate-search-bar').val();
+    const teamId = this.props.team['id'];
+
+    $.ajax({
+      type: 'POST',
+      url: `/teams/${associateId}/add_associate`,
+      data: { teamId: teamId },
+      success: (result) => {
+        this.setState({ members: result });
+      },
+      error: (error) => {
+        this.setState({ showError: true });
+      },
+      complete: () => {
+        this.setState({ searchLoading: false });
+      }
+    });
+  }
+
   openAddUserModal(event) {
     event.preventDefault();
 
@@ -127,7 +149,9 @@ class EditTeam extends React.Component {
             <div className="modal-footer">
               <button type="button" className="btn btn-default" data-dismiss="modal">Close</button>
               {this.state.associateSearchResult &&
-                <button id="btn-add-associate" className="btn btn-primary">Add</button>
+                <button id="btn-add-associate" className="btn btn-primary" onClick={() => this.addAssociate()}>
+                  Add
+                </button>
               }
             </div>
           </div>

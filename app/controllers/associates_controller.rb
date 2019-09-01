@@ -6,7 +6,7 @@ class AssociatesController < ApplicationController
   end
 
   def thumbnail
-    @associate = Associate.find(params[:id])
+    @associate = Associate.find(params[:id].downcase)
     send_data @associate.thumbnail, type: 'image/jpeg', disposition: 'inline', stream: 'true'
   end
 
@@ -19,7 +19,7 @@ class AssociatesController < ApplicationController
   end
 
   def search_associate
-    render json: { associate_data: associate_service.associate(params[:id].strip).except(:thumbnail) }
+    render json: { associate_data: associate_service.associate(params[:id].strip.downcase).except(:thumbnail) }
   rescue StandardError => error
     render json: { error_message: "Search failed #{error}" }
   end
