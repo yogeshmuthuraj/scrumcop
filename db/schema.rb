@@ -23,7 +23,7 @@ ActiveRecord::Schema.define(version: 2019_08_27_041937) do
 
   create_table "associates_teams", id: false, force: :cascade do |t|
     t.integer "team_id", null: false
-    t.integer "associate_id", null: false
+    t.string "associate_id"
     t.index ["associate_id", "team_id"], name: "index_associates_teams_on_associate_id_and_team_id"
     t.index ["team_id", "associate_id"], name: "index_associates_teams_on_team_id_and_associate_id"
   end

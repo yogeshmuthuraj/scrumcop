@@ -84,12 +84,11 @@ class TeamsController < ApplicationController
           thumbnail: associate_data[:thumbnail]
         )
 
-        @team.associates << Associate.find_by_id(params[:id].upcase)
+        @team.associates << Associate.find_by_id(associate_data[:associate_id].upcase)
       end
     else
       @team.associates << existing_associate
     end
-  # rescue
   end
 
   private
