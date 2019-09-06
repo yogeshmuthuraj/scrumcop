@@ -25,8 +25,8 @@ class EditTeam extends React.Component {
     });
   }
 
-  extractTeamMembers() {
-    return (<TeamMembers members={this.state.members} canEdit />)
+  extractTeamMembers(associates) {
+    return (<TeamMembers associates={associates} canEdit />)
   }
 
   goBack(event) {
@@ -135,6 +135,7 @@ class EditTeam extends React.Component {
 
   render() {
     const teamId = this.props.team['id'];
+    const associates = this.props.associates;
     const AddUserModal = (
       <div className="modal fade" id="addUserModal" role="dialog">
         <div className="modal-dialog">
@@ -207,7 +208,7 @@ class EditTeam extends React.Component {
           >
             Add Associate
           </button>
-          {this.extractTeamMembers()}
+          {this.extractTeamMembers(associates)}
           {AddUserModal}
           {DeleteTeamModal}
           <button id="btn-delete-team" data-target="#deleteTeamModal" data-toggle="modal"

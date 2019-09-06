@@ -3,23 +3,27 @@ import PropTypes from 'prop-types'
 
 class TeamMembers extends React.Component {
   render() {
+    const associates = this.props.associates;
+
     return (
       <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50%">
         <thead>
           <tr>
-            <th>Associates</th>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>John</td>
-          </tr>
-          <tr>
-            <td>Mary</td>
-          </tr>
-          <tr>
-            <td>July</td>
-          </tr>
+          {associates.map((associate) => {
+            return(
+              <tr key={associate.id}>
+                <td>{associate.id}</td>
+                <td>{associate.name}</td>
+                <td>{associate.email}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     );

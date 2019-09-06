@@ -12,7 +12,11 @@ class TeamsController < ApplicationController
   def edit
     @team = Team.find(params[:id])
 
-    render :edit
+    team_associates = @team.associates.map do |team_associate|
+      team_associate.as_json.except('thumbnail')
+    end
+
+    render :edit, locals: { team_associates: team_associates }
   end
 
   def create
@@ -32,7 +36,11 @@ class TeamsController < ApplicationController
   def show
     @team = Team.find(params[:id])
 
-    render :show
+    team_associates = @team.associates.map do |team_associate|
+      team_associate.as_json.except('thumbnail')
+    end
+
+    render :show, locals: { team_associates: team_associates }
   end
 
   def update

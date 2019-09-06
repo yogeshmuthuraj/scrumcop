@@ -3,12 +3,13 @@ import PropTypes from 'prop-types'
 import TeamMembers from './TeamMembers'
 
 class ShowTeam extends React.Component {
-  extractTeamMembers() {
-    return (<TeamMembers />)
+  extractTeamMembers(associates) {
+    return (<TeamMembers associates={associates} />)
   }
 
   render() {
     const teamId = this.props.team['id'];
+    const associates = this.props.associates;
     const editTeamBtnclassName = this.props.associate_data['associate_id'].toUpperCase() == this.props.owner_id ? '' : 'invisible';
 
     return (
@@ -25,10 +26,10 @@ class ShowTeam extends React.Component {
             <h5>{this.props.team['description']}</h5>
             <h5>{`${this.props.owner_name} (owner)`}</h5>
             <br />
-            {this.extractTeamMembers()}
+            {this.extractTeamMembers(associates)}
           </div>
           <div className="col-sm-8">
-            {this.extractTeamMembers()}
+            'Chart'
           </div>
         </div>
       </div>
