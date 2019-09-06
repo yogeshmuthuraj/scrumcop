@@ -1,6 +1,5 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import ReactHtmlParser from 'react-html-parser'
 
 class Profile extends React.Component {
   extractTeams(teams) {
@@ -19,14 +18,16 @@ class Profile extends React.Component {
     return (
       <div>
         <ul className="nav nav-tabs associate-teams">
-          {teams.map((team) => {
-            return (<li key={team.id}><a href={`#team${team.id}`} data-toggle="pill">{team.name}</a></li>);
+          {teams.map((team, index) => {
+            const isActive = index === 0 ? 'active' : '';
+            return (<li key={team.id} className={isActive} ><a href={`#team${team.id}`} data-toggle="pill">{team.name}</a></li>);
           })}
         </ul>
         <div className="tab-content">
-          {teams.map((team) => {
+          {teams.map((team, index) => {
+            const isActiveIn = index === 0 ? 'in active' : '';
             return (
-              <div key={team.id} id={`team${team.id}`} className="margin-top-20 tab-pane fade in active">
+              <div key={team.id} id={`team${team.id}`} className={`margin-top-20 tab-pane fade ${isActiveIn}`}>
                 <p>{team.description}</p>
               </div>
             );
@@ -34,11 +35,6 @@ class Profile extends React.Component {
         </div>
       </div>
     );
-  }
-
-  componentDidMount() {
-    // Adding active to the first team
-    $('.associate-teams').children().first().addClass('active');
   }
 
   render() {
