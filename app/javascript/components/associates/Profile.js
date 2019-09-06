@@ -1,35 +1,51 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import ReactHtmlParser from 'react-html-parser'
 
 class Profile extends React.Component {
-  extractTeams() {
+  extractTeams(teams) {
+    const teamsName = [];
+    const teamsContent = [];
+
+    teams.map((team) => {
+      teamsName.push(`<li><a href="#team${team.id}" data-toggle="pill">${team.name}</a></li>`)
+      teamsContent.push(`
+        <div id="team${team.id}" className="tab-pane fade in active">
+          <p>${team.description}</p>
+        </div>`
+      )
+    });
+
     return (
       <div>
-        <ul className="nav nav-tabs">
-          <li className="active"><a href="#team1" data-toggle="pill">POTC</a></li>
-          <li><a href="#team2" data-toggle="pill">Team2</a></li>
-          <li><a href="#team3" data-toggle="pill">Team3</a></li>
+        <ul className="nav nav-tabs associate-teams">
+          {teams.map((team) => {
+            return (<li key={team.id}><a href={`#team${team.id}`} data-toggle="pill">{team.name}</a></li>);
+          })}
         </ul>
         <div className="tab-content">
-          <div id="team1" className="tab-pane fade in active">
-            <h3>HOME</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          </div>
-          <div id="team2" className="tab-pane fade">
-            <h3>Menu 1</h3>
-            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          </div>
-          <div id="team3" className="tab-pane fade">
-            <h3>Menu 2</h3>
-            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
-          </div>
+          {teams.map((team) => {
+            return (
+              <div key={team.id} id={`team${team.id}`} className="margin-top-20 tab-pane fade in active">
+                <p>{team.description}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     );
   }
 
+  componentDidMount() {
+    // Adding active to the first team
+    $('.associate-teams').children().first().addClass('active');
+  }
+
   render() {
     const associateId = this.props.associate_data['associate_id'];
+    const teams = this.props.associate_teams;
+
+    console.log('associate_teams', this.props.associate_teams);
 
     return (
       <div>
@@ -40,7 +56,7 @@ class Profile extends React.Component {
           <h5>{this.props.associate_data['email']}</h5>
         </div>
         <br />
-        {this.extractTeams()}
+        {this.extractTeams(teams)}
       </div>
     );
   }

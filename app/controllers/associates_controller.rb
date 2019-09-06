@@ -12,10 +12,11 @@ class AssociatesController < ApplicationController
 
   def show
     @associate = Associate.find(params[:id].upcase)
+
     formatted_associate = @associate.as_json.except('thumbnail')
     formatted_associate['associate_id'] = formatted_associate.delete('id')
 
-    render :show, locals: { associate_data: formatted_associate }
+    render :show, locals: { associate_data: formatted_associate, associate_teams: @associate.teams }
   end
 
   def search_associate

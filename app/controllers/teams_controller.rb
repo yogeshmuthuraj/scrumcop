@@ -18,6 +18,7 @@ class TeamsController < ApplicationController
   def create
     @team = Team.new(team_params)
     @team.created_by = session[:associate_id].upcase
+    @team.associates << Associate.find_by_id(session[:associate_id].upcase)
 
     respond_to do |format|
       if @team.save!

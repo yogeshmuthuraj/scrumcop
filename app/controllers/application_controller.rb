@@ -36,7 +36,9 @@ class ApplicationController < ActionController::Base
   end
 
   def render_associate_profile
-    render :template => 'associates/show', locals: { associate_data: session[:associate] }
+    @associate = Associate.find(session[:associate]['associate_id'].upcase)
+
+    render :template => 'associates/show', locals: { associate_data: session[:associate], associate_teams: @associate.teams }
   end
 
   unless Rails.application.config.consider_all_requests_local
