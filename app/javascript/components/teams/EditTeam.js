@@ -108,7 +108,7 @@ class EditTeam extends React.Component {
       url: `/teams/${teamId}/add_associate`,
       data: { associateId: associateId },
       success: (result) => {
-        this.setState({ members: result });
+        location.reload();
       },
       error: (error) => {
         this.setState({ showError: true });
@@ -187,7 +187,7 @@ class EditTeam extends React.Component {
 
     return (
       <div>
-        <form action={`/teams/${teamId}/edit`} className="col-sm-8 col-sm-offset-2 jumbotron" method="POST" name="team">
+        <form action={`/teams/${teamId}/edit`} className="col-sm-8 col-sm-offset-2 jumbotron" method="POST" name="team" noValidate>
           <div className="form-group">
             <input type="hidden" name="authenticity_token" value={$("meta[name='csrf-token']").attr("content")} />
             <input

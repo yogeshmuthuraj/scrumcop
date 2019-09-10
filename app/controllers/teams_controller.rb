@@ -100,6 +100,22 @@ class TeamsController < ApplicationController
     end
   end
 
+  def remove_associate
+    @team = Team.find_by!(id: params[:id])
+    existing_associate = Associate.find_by_id(params[:associateId].upcase)
+
+    @team.associates.delete(existing_associate)
+
+    # if owner of the team is deleted -> make next person the owner
+    if @team.created_by == params[:associateId].upcase
+      if @team.associates.length == 0
+        @team.destroy
+      else
+        @team.update!(created_by: @team.associates.last.id)
+      end
+    end
+  end
+
   private
 
   def team_params

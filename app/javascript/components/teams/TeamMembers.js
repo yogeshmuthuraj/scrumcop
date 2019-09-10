@@ -2,17 +2,18 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 class TeamMembers extends React.Component {
-  removeAssociate(associateId) {
+  removeAssociate(event, associateId) {
     event.preventDefault();
 
-    const teamId = this.props.team['id'];
+    const teamId = this.props.teamId;
+    console.log('in removeAssociate');
 
     $.ajax({
       type: 'POST',
       url: `/teams/${teamId}/remove_associate`,
       data: { associateId: associateId },
       success: (result) => {
-        this.setState({ members: result });
+        location.reload();
       },
       error: (error) => {
         this.setState({ showError: true });
@@ -25,7 +26,6 @@ class TeamMembers extends React.Component {
 
   render() {
     const associates = this.props.associates;
-    const teamId = this.props.teamId;
 
     return (
       <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50%">
@@ -49,7 +49,7 @@ class TeamMembers extends React.Component {
                 {this.props.canEdit &&
                   <td>
                     <button
-                      onClick={this.removeAssociate(associate.id)} id="btn-remove-associate"
+                      onClick={(event) => this.removeAssociate(event, associate.id)} id="btn-remove-associate"
                       className="btn text-danger" type="button"
                       title="Remove"
                     >
