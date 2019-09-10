@@ -27,6 +27,10 @@ class ApplicationController < ActionController::Base
     redirect_to root_path, flash: { danger: 'Authorization Failure' } unless session[:associate_id]
   end
 
+  def can_edit_team?
+    redirect_to root_path, flash: { danger: 'Authorization Failure' } unless session[:associate_id]
+  end
+
   def associate_service
     @associate_service ||= AssociateService.new(session[:associate_id], PasswordEncryptor.decrypt(session[:password]))
   end

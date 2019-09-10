@@ -4,7 +4,15 @@ import TeamMembers from './TeamMembers'
 
 class ShowTeam extends React.Component {
   extractTeamMembers(associates) {
-    return (<TeamMembers associates={associates} canEdit teamId={this.props.team['id']} />)
+    const canEdit = this.props.associate_data['associate_id'].toUpperCase() == this.props.owner_id ? true : false;
+
+    return (
+      <TeamMembers
+        associates={associates}
+        canEdit={canEdit}
+        teamId={this.props.team['id']}
+      />
+    )
   }
 
   render() {
@@ -18,7 +26,7 @@ class ShowTeam extends React.Component {
           href={`/teams/${teamId}/edit`} id="btn-edit-team"
           className={`btn btn-primary pull-right margin-bottom-20 ${editTeamBtnclassName}`} type="submit"
         >
-          Edit Team
+          Edit Team Details
         </a>
         <div className="row">
           <div className="col-sm-5">

@@ -10,6 +10,8 @@ class TeamsController < ApplicationController
   end
 
   def edit
+    can_edit_team?
+
     @team = Team.find(params[:id])
 
     team_associates = @team.associates.map do |team_associate|
@@ -44,6 +46,8 @@ class TeamsController < ApplicationController
   end
 
   def update
+    can_edit_team?
+
     @team = Team.find_by!(id: params[:id])
     @team.update!(
       name: params[:name],
@@ -60,6 +64,8 @@ class TeamsController < ApplicationController
   end
 
   def destroy
+    can_edit_team?
+
     @team = Team.find_by!(id: params[:id])
 
     if @team.created_by == session[:associate_id]
@@ -78,6 +84,8 @@ class TeamsController < ApplicationController
   end
 
   def add_associate
+    can_edit_team?
+
     @team = Team.find_by!(id: params[:id])
     associate_data = associate_service.associate(params[:associateId].upcase)
 
@@ -101,6 +109,8 @@ class TeamsController < ApplicationController
   end
 
   def remove_associate
+    can_edit_team?
+
     @team = Team.find_by!(id: params[:id])
     existing_associate = Associate.find_by_id(params[:associateId].upcase)
 
