@@ -78,10 +78,10 @@ class TeamsController < ApplicationController
   end
 
   def add_associate
-    @team = Team.find_by!(id: params[:teamId])
-    associate_data = associate_service.associate(params[:id].upcase)
+    @team = Team.find_by!(id: params[:id])
+    associate_data = associate_service.associate(params[:associateId].upcase)
 
-    existing_associate = Associate.find_by_id(params[:id].upcase)
+    existing_associate = Associate.find_by_id(params[:associateId].upcase)
 
     unless existing_associate
       ActiveRecord::Base.transaction do

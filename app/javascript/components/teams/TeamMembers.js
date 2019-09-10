@@ -2,8 +2,30 @@ import React from 'react'
 import PropTypes from 'prop-types'
 
 class TeamMembers extends React.Component {
+  removeAssociate(associateId) {
+    event.preventDefault();
+
+    const teamId = this.props.team['id'];
+
+    $.ajax({
+      type: 'POST',
+      url: `/teams/${teamId}/remove_associate`,
+      data: { associateId: associateId },
+      success: (result) => {
+        this.setState({ members: result });
+      },
+      error: (error) => {
+        this.setState({ showError: true });
+      },
+      complete: () => {
+        this.setState({ searchLoading: false });
+      }
+    });
+  }
+
   render() {
     const associates = this.props.associates;
+    const teamId = this.props.teamId;
 
     return (
       <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50%">
@@ -12,6 +34,9 @@ class TeamMembers extends React.Component {
             <th>ID</th>
             <th>Name</th>
             <th>Email</th>
+            {this.props.canEdit &&
+              <th>Action</th>
+            }
           </tr>
         </thead>
         <tbody>
@@ -21,6 +46,19 @@ class TeamMembers extends React.Component {
                 <td>{associate.id}</td>
                 <td>{associate.name}</td>
                 <td>{associate.email}</td>
+                {this.props.canEdit &&
+                  <td>
+                    <button
+                      onClick={this.removeAssociate(associate.id)} id="btn-remove-associate"
+                      className="btn text-danger" type="button"
+                      title="Remove"
+                    >
+                      <div className="text-center">
+                        <span className="glyphicon glyphicon-remove" />
+                      </div>
+                    </button>
+                  </td>
+                }
               </tr>
             );
           })}

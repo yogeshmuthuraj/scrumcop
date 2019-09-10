@@ -36,7 +36,7 @@ class ApplicationController < ActionController::Base
   end
 
   def render_associate_profile
-    @associate = Associate.find(session[:associate]['associate_id'].upcase)
+    @associate = Associate.find(session[:associate].as_json['associate_id'].upcase)
 
     render :template => 'associates/show', locals: { associate_data: session[:associate], associate_teams: @associate.teams }
   end

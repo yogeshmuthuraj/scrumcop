@@ -4,7 +4,7 @@ import TeamMembers from './TeamMembers'
 
 class ShowTeam extends React.Component {
   extractTeamMembers(associates) {
-    return (<TeamMembers associates={associates} />)
+    return (<TeamMembers associates={associates} canEdit teamId={this.props.team['id']} />)
   }
 
   render() {
@@ -21,14 +21,14 @@ class ShowTeam extends React.Component {
           Edit Team
         </a>
         <div className="row">
-          <div className="col-sm-4">
+          <div className="col-sm-5">
             <h3>{this.props.team['name']}</h3>
             <h5>{this.props.team['description']}</h5>
             <h5>{`${this.props.owner_name} (owner)`}</h5>
             <br />
             {this.extractTeamMembers(associates)}
           </div>
-          <div className="col-sm-8">
+          <div className="col-sm-7">
             'Chart'
           </div>
         </div>

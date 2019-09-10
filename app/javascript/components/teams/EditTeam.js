@@ -26,7 +26,7 @@ class EditTeam extends React.Component {
   }
 
   extractTeamMembers(associates) {
-    return (<TeamMembers associates={associates} canEdit />)
+    return (<TeamMembers associates={associates} />)
   }
 
   goBack(event) {
@@ -105,8 +105,8 @@ class EditTeam extends React.Component {
 
     $.ajax({
       type: 'POST',
-      url: `/teams/${associateId}/add_associate`,
-      data: { teamId: teamId },
+      url: `/teams/${teamId}/add_associate`,
+      data: { associateId: associateId },
       success: (result) => {
         this.setState({ members: result });
       },
@@ -187,7 +187,7 @@ class EditTeam extends React.Component {
 
     return (
       <div>
-        <form action={`/teams/${teamId}/edit`} className="col-sm-4 col-sm-offset-4 jumbotron" method="POST" name="team">
+        <form action={`/teams/${teamId}/edit`} className="col-sm-8 col-sm-offset-2 jumbotron" method="POST" name="team">
           <div className="form-group">
             <input type="hidden" name="authenticity_token" value={$("meta[name='csrf-token']").attr("content")} />
             <input

@@ -13,5 +13,6 @@ Rails.application.routes.draw do
 
   resources :teams, only: [:index, :new, :create, :show, :update, :edit, :destroy] do
     post :add_associate, on: :member
+    post :remove_associate, on: :member
   end
 end

@@ -10,7 +10,7 @@ class CreateTeamForm extends React.Component {
 
   render() {
     return (
-      <form action="/teams" className="col-sm-4 col-sm-offset-4 jumbotron" method="post" name="team">
+      <form action="/teams" className="col-sm-6 col-sm-offset-3 jumbotron" method="post" name="team">
         <div className="text-center">
           <span className="glyphicon glyphicon-briefcase font-50" />
         </div>
