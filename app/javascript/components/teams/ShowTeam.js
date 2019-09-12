@@ -1,6 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import TeamMembers from './TeamMembers'
+import LoadingOverlay from 'react-loading-overlay'
 
 class ShowTeam extends React.Component {
   constructor(props) {
@@ -11,6 +12,7 @@ class ShowTeam extends React.Component {
       showError: false,
       members: null,
       searchLoading: false,
+      adduserLoading: false,
     };
 
     Object.getOwnPropertyNames(ShowTeam.prototype).forEach((method) => {
@@ -43,6 +45,8 @@ class ShowTeam extends React.Component {
     const associateId = $('#associate-search-bar').val();
     const teamId = this.props.team['id'];
 
+    this.setState({ adduserLoading: true });
+
     $.ajax({
       type: 'POST',
       url: `/teams/${teamId}/add_associate`,
@@ -51,10 +55,10 @@ class ShowTeam extends React.Component {
         location.reload();
       },
       error: (error) => {
-        this.setState({ showError: true });
+        this.setState({ adduserLoading: true });
       },
       complete: () => {
-        this.setState({ searchLoading: false });
+        this.setState({ adduserLoading: false });
       }
     });
   }
@@ -71,10 +75,7 @@ class ShowTeam extends React.Component {
 
     const searchText = $('#associate-search-bar').val();
 
-    this.setState({
-      associateSearchResult: null,
-      searchLoading: true,
-    });
+    this.setState({ searchLoading: true });
 
     $.ajax({
       type: 'POST',
@@ -132,6 +133,15 @@ class ShowTeam extends React.Component {
     const teamId = this.props.team['id'];
     const associates = this.props.associates;
     const editTeamBtnclassName = this.props.associate_data['associate_id'].toUpperCase() == this.props.owner_id ? '' : 'invisible';
+    const disabled = this.state.adduserLoading ? 'disabled' : '';
+    let spinnerMessage;
+
+    if (this.state.searchLoading) {
+      spinnerMessage = 'Searching...';
+    } else if (this.state.adduserLoading){
+      spinnerMessage = 'Adding...';
+    }
+
     const AddUserModal = (
       <div className="modal fade" id="addUserModal" role="dialog">
         <div className="modal-dialog">
@@ -140,13 +150,19 @@ class ShowTeam extends React.Component {
               <button type="button" className="close" data-dismiss="modal">&times;</button>
               <h4 className="modal-title">Search Associate</h4>
             </div>
-            <div className="modal-body">
-              {this.associateSearchBar()}
-            </div>
+            <LoadingOverlay
+            active={this.state.searchLoading || this.state.adduserLoading}
+            spinner
+            text={spinnerMessage}
+            >
+              <div className="modal-body search-modal-body">
+                {this.associateSearchBar()}
+              </div>
+            </LoadingOverlay>
             <div className="modal-footer">
               <button type="button" className="btn btn-default" data-dismiss="modal">Close</button>
               {this.state.associateSearchResult &&
-                <button id="btn-add-associate" className="btn btn-primary" onClick={() => this.addAssociate()}>
+                <button id="btn-add-associate" className={`btn btn-primary ${disabled}`} onClick={() => this.addAssociate()}>
                   Add
                 </button>
               }
