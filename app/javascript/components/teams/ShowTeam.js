@@ -110,7 +110,7 @@ class ShowTeam extends React.Component {
         {this.state.associateSearchResult && <div className="associate_search_result">
           <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50% margin-top-20">
             <thead>
-              <tr>
+              <tr className="info">
                 <th>Name</th>
                 <th>Email</th>
                 <th>Organisation</th>

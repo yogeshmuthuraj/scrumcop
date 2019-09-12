@@ -30,7 +30,7 @@ class TeamMembers extends React.Component {
     return (
       <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50%">
         <thead>
-          <tr>
+          <tr className="info">
             <th>ID</th>
             <th>Name</th>
             <th>Email</th>
