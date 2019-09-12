@@ -3,24 +3,12 @@ import PropTypes from 'prop-types'
 
 class Profile extends React.Component {
   extractTeams(teams) {
-    const teamsName = [];
-    const teamsContent = [];
-
-    teams.map((team) => {
-      teamsName.push(`<li><a href="#team${team.id}" data-toggle="pill">${team.name}</a></li>`)
-      teamsContent.push(`
-        <div id="team${team.id}" className="tab-pane fade in active">
-          <p>${team.description}</p>
-        </div>`
-      )
-    });
-
     return (
       <div>
         <ul className="nav nav-tabs associate-teams">
           {teams.map((team, index) => {
             const isActive = index === 0 ? 'active' : '';
-            return (<li key={team.id} className={isActive} ><a href={`#team${team.id}`} data-toggle="pill">{team.name}</a></li>);
+            return (<li key={team.id} className={isActive} ><a href={`/#team${team.id}`} data-toggle="pill">{team.name}</a></li>);
           })}
         </ul>
         <div className="tab-content">

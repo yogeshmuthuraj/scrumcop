@@ -18,112 +18,10 @@ class EditTeam extends React.Component {
     });
   }
 
-  componentDidMount() {
-    $('#addUserModal').on('hidden.bs.modal', () => {
-      $('#associate-search-bar').val('');
-      this.setState({ associateSearchResult: null });
-    });
-  }
-
-  extractTeamMembers(associates) {
-    return (<TeamMembers associates={associates} />)
-  }
-
   goBack(event) {
     event.preventDefault();
 
     window.history.back();
-  }
-
-  searchAssociate() {
-    event.preventDefault();
-
-    const searchText = $('#associate-search-bar').val();
-
-    this.setState({
-      associateSearchResult: null,
-      searchLoading: true,
-    });
-
-    $.ajax({
-      type: 'POST',
-      url: `/associates/${searchText}/search_associate`,
-      success: (result) => {
-        this.setState({ associateSearchResult: result.associate_data });
-      },
-      error: (error) => {
-        this.setState({ showError: true });
-      },
-      complete: () => {
-        this.setState({ searchLoading: false });
-      }
-    });
-  }
-
-  associateSearchBar() {
-    return (
-      <div>
-        <div className="input-group">
-          <input type="text"
-            className="form-control" id="associate-search-bar" placeholder="Search" autoComplete="associate-search-bar"
-            autoFocus required
-          />
-          <div className="input-group-btn">
-            <div className="spinner-border text-primary"></div>
-            <button className="btn btn-default search-btn" onClick={(event) => this.searchAssociate(event)}>
-              <i className="glyphicon glyphicon-search"></i>
-            </button>
-          </div>
-        </div>
-        {this.state.associateSearchResult && <div className="associate_search_result">
-          <table className="table table-striped table-bordered table-hover data-table overflow-auto height-50% margin-top-20">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Organisation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>{this.state.associateSearchResult.name}</td>
-                <td>{this.state.associateSearchResult.email}</td>
-                <td>{this.state.associateSearchResult.business_unit}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>}
-      </div>
-    );
-  }
-
-  addAssociate() {
-    event.preventDefault();
-
-    const associateId = $('#associate-search-bar').val();
-    const teamId = this.props.team['id'];
-
-    $.ajax({
-      type: 'POST',
-      url: `/teams/${teamId}/add_associate`,
-      data: { associateId: associateId },
-      success: (result) => {
-        location.reload();
-      },
-      error: (error) => {
-        this.setState({ showError: true });
-      },
-      complete: () => {
-        this.setState({ searchLoading: false });
-      }
-    });
-  }
-
-  openAddUserModal(event) {
-    event.preventDefault();
-
-    $('#addUserModal').modal();
-    $(event.target).blur();
   }
 
   openDeleteModal(event) {
@@ -136,29 +34,6 @@ class EditTeam extends React.Component {
   render() {
     const teamId = this.props.team['id'];
     const associates = this.props.associates;
-    const AddUserModal = (
-      <div className="modal fade" id="addUserModal" role="dialog">
-        <div className="modal-dialog">
-          <div className="modal-content">
-            <div className="modal-header">
-              <button type="button" className="close" data-dismiss="modal">&times;</button>
-              <h4 className="modal-title">Search Associate</h4>
-            </div>
-            <div className="modal-body">
-              {this.associateSearchBar()}
-            </div>
-            <div className="modal-footer">
-              <button type="button" className="btn btn-default" data-dismiss="modal">Close</button>
-              {this.state.associateSearchResult &&
-                <button id="btn-add-associate" className="btn btn-primary" onClick={() => this.addAssociate()}>
-                  Add
-                </button>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    );
     const DeleteTeamModal = (
       <div className="modal fade" id="deleteTeamModal" role="dialog">
         <div className="modal-dialog">
@@ -202,14 +77,6 @@ class EditTeam extends React.Component {
             />
           </div>
           <br />
-          <button id="btn-add" data-target="#addUserModal" data-toggle="modal"
-            className="btn btn-success pull-right margin-bottom-20"
-            onClick={(event) => this.openAddUserModal(event)}
-          >
-            Add Associate
-          </button>
-          {this.extractTeamMembers(associates)}
-          {AddUserModal}
           {DeleteTeamModal}
           <button id="btn-delete-team" data-target="#deleteTeamModal" data-toggle="modal"
             className="btn btn-danger"

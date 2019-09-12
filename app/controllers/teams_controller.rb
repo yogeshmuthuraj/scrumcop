@@ -43,6 +43,8 @@ class TeamsController < ApplicationController
     end
 
     render :show, locals: { team_associates: team_associates }
+  rescue ActiveRecord::RecordNotFound
+    redirect_to teams_path
   end
 
   def update
